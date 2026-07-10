@@ -37,7 +37,7 @@ const useCountUp = (targetValue) => {
   return value;
 };
 
-export default function BalanceDisplay({ mockMoney, rewardCredits, lockedMockMoney = 0 }) {
+export default function BalanceDisplay({ mockMoney, rewardCredits, lockedMockMoney = 0, creditTransactions = [] }) {
   const [animateMint, setAnimateMint] = useState(false);
   const [animateAmber, setAnimateAmber] = useState(false);
 
@@ -62,6 +62,45 @@ export default function BalanceDisplay({ mockMoney, rewardCredits, lockedMockMon
       prevRewardCredits.current = rewardCredits;
     }
   }, [rewardCredits]);
+
+  // Compute 7-day sparkline coordinates
+  const getSparklinePoints = () => {
+    const dailyChanges = [];
+    const now = new Date();
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+      const dateStr = date.toISOString().slice(0, 10);
+      
+      const dayTxs = creditTransactions.filter(t => {
+        const tDateStr = new Date(t.timestamp).toISOString().slice(0, 10);
+        return tDateStr === dateStr && (t.type === 'credit_earned' || t.type === 'credit_spent');
+      });
+
+      let netChange = 0;
+      dayTxs.forEach(t => {
+        if (t.type === 'credit_earned') netChange += t.amount;
+        else if (t.type === 'credit_spent') netChange -= t.amount;
+      });
+      dailyChanges.push(netChange);
+    }
+
+    const maxVal = Math.max(...dailyChanges);
+    const minVal = Math.min(...dailyChanges);
+    const range = maxVal - minVal;
+
+    const points = [];
+    dailyChanges.forEach((val, idx) => {
+      const x = idx * 10;
+      let y = 10; // Center if flat
+      if (range > 0) {
+        y = 18 - ((val - minVal) / range) * 16;
+      }
+      points.push(`${x},${y}`);
+    });
+
+    return points.join(' ');
+  };
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
@@ -141,11 +180,21 @@ export default function BalanceDisplay({ mockMoney, rewardCredits, lockedMockMon
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs uppercase tracking-wider text-cyber-text-dim">Reward Credits Balance</p>
-            <div className="flex items-baseline gap-2">
+            <div className="flex items-center gap-2">
               <span className="text-5xl font-display text-cyber-amber tracking-wide select-none">
                 {animatedRewardCredits.toLocaleString()}
               </span>
               <span className="text-xs font-tech text-cyber-amber/70 uppercase">CRD</span>
+              
+              {/* Credits Sparkline */}
+              <svg className="w-16 h-6 border border-cyber-border/30 rounded bg-cyber-card/30 p-0.5" viewBox="0 0 60 20">
+                <polyline
+                  fill="none"
+                  stroke="#FFB800"
+                  strokeWidth="2"
+                  points={getSparklinePoints()}
+                />
+              </svg>
             </div>
           </div>
           

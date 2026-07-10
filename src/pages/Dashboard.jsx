@@ -13,6 +13,8 @@ import AdminAnalytics from '../components/AdminAnalytics';
 import SystemConfigPanel from '../components/SystemConfigPanel';
 import AuditLog from '../components/AuditLog';
 import DailyChallengePanel from '../components/DailyChallengePanel';
+import ProgressDashboard from '../components/ProgressDashboard';
+import RoomLeaderboard from '../components/RoomLeaderboard';
 import { supabase } from '../lib/supabase';
 import { Terminal, ShieldAlert, Cpu, RefreshCw, Users, User, CheckCircle, XCircle, ShoppingBag, Gift, X, Ticket, FileText, BarChart2, LogOut } from 'lucide-react';
 
@@ -27,6 +29,8 @@ export default function Dashboard({ user, onLogout }) {
   const [systemConfig, setSystemConfig] = useState(null);
   const [attendanceBoosts, setAttendanceBoosts] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
+  const [dailyProgress, setDailyProgress] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([]);
   
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -108,6 +112,18 @@ export default function Dashboard({ user, onLogout }) {
       if (!auditRes.ok) throw new Error('Failed to fetch chronological audit log');
       const auditData = await auditRes.json();
       setAuditLogs(auditData);
+
+      const progressRes = await fetch('/api/daily-progress', { headers });
+      if (progressRes.ok) {
+        const progressData = await progressRes.json();
+        setDailyProgress(progressData);
+      }
+
+      const leaderboardRes = await fetch('/api/students/leaderboard', { headers });
+      if (leaderboardRes.ok) {
+        const leaderboardData = await leaderboardRes.json();
+        setLeaderboard(leaderboardData);
+      }
 
     } catch (err) {
       console.error(err);
@@ -516,6 +532,16 @@ export default function Dashboard({ user, onLogout }) {
                   <User className="w-3.5 h-3.5" /> Student Vault
                 </button>
                 <button
+                  onClick={() => setViewMode('leaderboard')}
+                  className={`px-3 py-1 text-xs font-tech font-bold rounded uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
+                    viewMode === 'leaderboard'
+                      ? 'bg-cyber-mint/20 border border-cyber-mint/40 text-cyber-mint'
+                      : 'text-cyber-text-dim hover:text-cyber-text-bright'
+                  }`}
+                >
+                  <Users className="w-3.5 h-3.5" /> Leaderboard
+                </button>
+                <button
                   onClick={() => setViewMode('marketplace')}
                   className={`px-3 py-1 text-xs font-tech font-bold rounded uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
                     viewMode === 'marketplace'
@@ -566,11 +592,21 @@ export default function Dashboard({ user, onLogout }) {
         
         {/* Balance Display if student */}
         {isStudent && student && (
-          <BalanceDisplay 
-            mockMoney={student.mockMoneyBalance} 
-            rewardCredits={student.rewardCreditsBalance} 
-            lockedMockMoney={lockedMockMoney}
-          />
+          <div className="space-y-6">
+            <BalanceDisplay 
+              mockMoney={student.mockMoneyBalance} 
+              rewardCredits={student.rewardCreditsBalance} 
+              lockedMockMoney={lockedMockMoney}
+              creditTransactions={transactions}
+            />
+            {viewMode === 'student' && (
+              <ProgressDashboard 
+                student={student} 
+                activeQuests={activeQuests} 
+                dailyProgress={dailyProgress} 
+              />
+            )}
+          </div>
         )}
 
         {/* ==================== SCREEN SWITCH CONTROLLERS ==================== */}
@@ -692,6 +728,16 @@ export default function Dashboard({ user, onLogout }) {
             systemConfig={systemConfig}
             attendanceBoosts={attendanceBoosts}
           />
+        )}
+
+        {isStudent && viewMode === 'leaderboard' && (
+          /* ==================== ROOM LEADERBOARD RACE VIEW ==================== */
+          <div className="max-w-4xl mx-auto">
+            <RoomLeaderboard 
+              leaderboard={leaderboard} 
+              currentUser={student} 
+            />
+          </div>
         )}
 
         {isStudent && viewMode === 'student' && (

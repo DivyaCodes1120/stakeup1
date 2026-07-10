@@ -6,6 +6,8 @@ export default function ActiveQuests({ activeQuests, stakes, submissions, onSubm
   const [attachedFiles, setAttachedFiles] = useState({});
   const [hints, setHints] = useState({}); // questId -> hintText
   const [loadingHintId, setLoadingHintId] = useState(null);
+  const [solvedChecked, setSolvedChecked] = useState({}); // questId -> boolean
+  const [uploadingId, setUploadingId] = useState(null); // questId -> boolean
 
   const getCategoryLabel = (category) => {
     switch (category) {
@@ -39,23 +41,54 @@ export default function ActiveQuests({ activeQuests, stakes, submissions, onSubm
     }, 1500);
   };
 
-  const handleSelectFileSimulate = (questId) => {
-    setAttachedFiles(prev => ({
-      ...prev,
-      [questId]: `proof_log_attendance_${Math.floor(Math.random() * 10000)}.png`
-    }));
-  };
+  const handleUploadPhoto = async (questId, stakeRecordId, noAttachment = false) => {
+    if (noAttachment) {
+      onSubmitProof(stakeRecordId, 'photo', 'Self-Report solved');
+      return;
+    }
 
-  const handleUploadPhoto = (questId, stakeRecordId) => {
-    const fileName = attachedFiles[questId];
-    if (!fileName) return;
-    
-    onSubmitProof(stakeRecordId, 'photo', fileName);
-    setAttachedFiles(prev => {
-      const copy = { ...prev };
-      delete copy[questId];
-      return copy;
-    });
+    const file = attachedFiles[questId];
+    if (!file) return;
+
+    try {
+      setUploadingId(questId);
+      
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = async () => {
+        const base64Data = reader.result;
+        const token = localStorage.getItem('stakeup_token');
+        
+        const res = await fetch('/api/submissions/upload-image', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            base64Data,
+            fileName: file.name
+          })
+        });
+
+        if (!res.ok) throw new Error('Upload failed');
+        const data = await res.json();
+        
+        onSubmitProof(stakeRecordId, 'photo', data.url);
+
+        setAttachedFiles(prev => {
+          const copy = { ...prev };
+          delete copy[questId];
+          return copy;
+        });
+      };
+    } catch (err) {
+      console.error(err);
+      alert('Failed to upload image. Submitting without screenshot.');
+      onSubmitProof(stakeRecordId, 'photo', 'Self-Report solved');
+    } finally {
+      setUploadingId(null);
+    }
   };
 
   const handleGetHint = async (questId) => {
@@ -186,39 +219,78 @@ export default function ActiveQuests({ activeQuests, stakes, submissions, onSubm
                       )}
 
                       {quest.verificationType === 'manual' && (
-                        <div className="space-y-2">
-                          {attachedFiles[quest.id] ? (
-                            <div className="flex items-center justify-between gap-2 p-2 bg-cyber-card border border-cyber-border rounded">
-                              <span className="text-[10px] font-tech text-cyber-text-bright truncate max-w-[200px]">
-                                📎 {attachedFiles[quest.id]}
-                              </span>
-                              <div className="flex gap-2">
-                                <button
-                                  onClick={() => handleUploadPhoto(quest.id, stakeRecord.id)}
-                                  className="px-3 py-1 bg-cyber-mint text-cyber-bg text-[10px] font-tech font-bold uppercase rounded cursor-pointer hover:bg-cyber-mint/90 flex items-center gap-1"
-                                >
-                                  <Check className="w-3 h-3" /> Submit
-                                </button>
-                                <button
-                                  onClick={() => setAttachedFiles(prev => {
-                                    const copy = { ...prev };
-                                    delete copy[quest.id];
-                                    return copy;
-                                  })}
-                                  className="px-2 py-1 border border-cyber-border text-cyber-text-dim text-[10px] font-tech uppercase rounded hover:text-rose-400"
-                                >
-                                  Clear
-                                </button>
-                              </div>
+                        <div className="space-y-3 text-left">
+                          {/* Mark as Solved Checkbox */}
+                          <label className="flex items-center gap-2 text-xs font-tech text-cyber-text-bright cursor-pointer select-none">
+                            <input
+                              type="checkbox"
+                              checked={!!solvedChecked[quest.id]}
+                              onChange={(e) => {
+                                const checked = e.target.checked;
+                                setSolvedChecked(prev => ({ ...prev, [quest.id]: checked }));
+                              }}
+                              className="w-4 h-4 rounded border-cyber-border text-cyber-mint bg-cyber-bg focus:ring-0 focus:ring-offset-0 cursor-pointer"
+                            />
+                            MARK QUEST AS SOLVED
+                          </label>
+
+                          {solvedChecked[quest.id] && (
+                            <div className="space-y-2 animate-scale-up">
+                              {attachedFiles[quest.id] ? (
+                                <div className="flex items-center justify-between gap-2 p-2 bg-cyber-card border border-cyber-border rounded">
+                                  <span className="text-[10px] font-tech text-cyber-text-bright truncate max-w-[200px]">
+                                    📎 {attachedFiles[quest.id].name}
+                                  </span>
+                                  <div className="flex gap-2">
+                                    <button
+                                      onClick={() => handleUploadPhoto(quest.id, stakeRecord.id)}
+                                      disabled={uploadingId === quest.id}
+                                      className="px-3 py-1 bg-cyber-mint text-cyber-bg text-[10px] font-tech font-bold uppercase rounded cursor-pointer hover:bg-cyber-mint/90 flex items-center gap-1 disabled:opacity-50"
+                                    >
+                                      {uploadingId === quest.id ? 'Uploading...' : 'Submit'}
+                                    </button>
+                                    <button
+                                      onClick={() => setAttachedFiles(prev => {
+                                        const copy = { ...prev };
+                                        delete copy[quest.id];
+                                        return copy;
+                                      })}
+                                      className="px-2 py-1 border border-cyber-border text-cyber-text-dim text-[10px] font-tech uppercase rounded hover:text-rose-400 cursor-pointer"
+                                    >
+                                      Clear
+                                    </button>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="flex flex-col gap-2">
+                                  {/* Real file input */}
+                                  <label className="w-full py-2 border border-cyber-border hover:border-cyber-text-dim text-cyber-text-dim rounded font-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer bg-cyber-card/20 hover:bg-cyber-card/40">
+                                    <Upload className="w-4 h-4" />
+                                    Attach Screenshot (Optional)
+                                    <input 
+                                      type="file" 
+                                      accept="image/*" 
+                                      className="hidden" 
+                                      onChange={(e) => {
+                                        const file = e.target.files[0];
+                                        if (file) {
+                                          setAttachedFiles(prev => ({ ...prev, [quest.id]: file }));
+                                        }
+                                      }}
+                                    />
+                                  </label>
+
+                                  <button
+                                    onClick={() => handleUploadPhoto(quest.id, stakeRecord.id, true)}
+                                    disabled={uploadingId === quest.id}
+                                    className="w-full py-2 border border-cyber-mint bg-cyber-mint/5 hover:bg-cyber-mint/15 text-cyber-mint rounded font-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                                  >
+                                    <Check className="w-4 h-4" />
+                                    Submit Self-Report
+                                  </button>
+                                </div>
+                              )}
                             </div>
-                          ) : (
-                            <button
-                              onClick={() => handleSelectFileSimulate(quest.id)}
-                              className="w-full py-2 border border-cyber-border hover:border-cyber-text-dim text-cyber-text-dim rounded font-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
-                            >
-                              <Upload className="w-4 h-4" />
-                              Upload Verification Proof
-                            </button>
                           )}
                         </div>
                       )}
