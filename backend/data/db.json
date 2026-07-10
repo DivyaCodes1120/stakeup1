@@ -1,0 +1,357 @@
+{
+  "students": [
+    {
+      "rollNumber": "21A91A0501",
+      "name": "Alex Mercer",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Alex",
+      "mockMoneyBalance": 450,
+      "rewardCreditsBalance": 145,
+      "baselineAttendance": 92,
+      "role": "student"
+    },
+    {
+      "rollNumber": "21A91A0502",
+      "name": "Sarah Connor",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Sarah",
+      "mockMoneyBalance": 350,
+      "rewardCreditsBalance": 120,
+      "baselineAttendance": 88,
+      "role": "student"
+    },
+    {
+      "rollNumber": "21A91A0503",
+      "name": "James Smith",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=James",
+      "mockMoneyBalance": 400,
+      "rewardCreditsBalance": 90,
+      "baselineAttendance": 68,
+      "role": "student"
+    },
+    {
+      "rollNumber": "21A91A0504",
+      "name": "Elena Rostova",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Elena",
+      "mockMoneyBalance": 600,
+      "rewardCreditsBalance": 320,
+      "baselineAttendance": 95,
+      "role": "student"
+    },
+    {
+      "rollNumber": "21A91A0505",
+      "name": "Marcus Aurelius",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Marcus",
+      "mockMoneyBalance": 450,
+      "rewardCreditsBalance": 180,
+      "baselineAttendance": 82,
+      "role": "student"
+    },
+    {
+      "rollNumber": "FACULTY01",
+      "name": "Prof. Charles Xavier",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Charles",
+      "role": "faculty"
+    },
+    {
+      "rollNumber": "STAFF01",
+      "name": "Chef Gordon Ramsay",
+      "passwordHash": "$2b$10$xJmFHHW.A7aTpFYpVcboJu/j9u3UwMXNVzq5XSXI4fzfxHPLKhMKi",
+      "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Gordon",
+      "role": "staff"
+    }
+  ],
+  "canteenItems": [
+    {
+      "name": "Samosa",
+      "creditCost": 20
+    },
+    {
+      "name": "Coffee",
+      "creditCost": 30
+    },
+    {
+      "name": "Meal Combo",
+      "creditCost": 150
+    },
+    {
+      "name": "Fruit Bowl",
+      "creditCost": 40
+    },
+    {
+      "name": "Soda Can",
+      "creditCost": 25
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-1783616269734-spent-perk-2",
+      "studentId": "21A91A0501",
+      "type": "credit_spent",
+      "amount": 300,
+      "timestamp": "2026-07-09T16:57:49.734Z",
+      "note": "Redeemed perk: \"Free Canteen Meal Voucher\""
+    },
+    {
+      "id": "tx-1783656357289-586",
+      "studentId": "21A91A0501",
+      "type": "stake",
+      "amount": 50,
+      "timestamp": "2026-07-10T04:05:57.289Z",
+      "note": "Staked in challenge: \"Attend AI/ML Guest Workshop\""
+    },
+    {
+      "id": "tx-1783657447282-757",
+      "studentId": "21A91A0501",
+      "type": "stake",
+      "amount": 100,
+      "timestamp": "2026-07-10T04:24:07.283Z",
+      "note": "Staked in challenge: \"Complete 5 LeetCode Problems\""
+    },
+    {
+      "id": "tx-1783657469211-ret",
+      "studentId": "21A91A0501",
+      "type": "return",
+      "amount": 100,
+      "timestamp": "2026-07-10T04:24:29.211Z",
+      "note": "Stake returned for: \"Complete 5 LeetCode Problems\""
+    },
+    {
+      "id": "tx-1783657469211-rew",
+      "studentId": "21A91A0501",
+      "type": "credit_earned",
+      "amount": 25,
+      "timestamp": "2026-07-10T04:24:29.211Z",
+      "note": "Credits earned for: \"Complete 5 LeetCode Problems\""
+    },
+    {
+      "id": "tx-pos-1783657552756",
+      "studentId": "21A91A0501",
+      "type": "credit_spent",
+      "amount": 30,
+      "timestamp": "2026-07-10T04:25:52.756Z",
+      "note": "POS Canteen purchase: \"Coffee\" (Deducted by Staff Chef Gordon Ramsay)"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "ch-1",
+      "title": "Complete 5 LeetCode Problems",
+      "description": "Solve any 5 problems (Easy/Medium) on LeetCode this week to boost your software engineering skills. System automatically syncs with LeetCode API.",
+      "createdBy": "faculty",
+      "category": "coding",
+      "stakeRequired": 100,
+      "rewardCreditsOnSuccess": 25,
+      "deadline": "2026-07-16T23:59:59.000Z",
+      "status": "completed",
+      "verificationType": "api"
+    },
+    {
+      "id": "ch-2",
+      "title": "Attend AI/ML Guest Workshop",
+      "description": "Join the AI/ML Student workshop in Auditorium C. Scan the QR code displayed at the entrance at the start and end of the session.",
+      "createdBy": "faculty",
+      "category": "event",
+      "stakeRequired": 50,
+      "rewardCreditsOnSuccess": 10,
+      "deadline": "2026-07-11T18:00:00.000Z",
+      "status": "open",
+      "verificationType": "qr"
+    },
+    {
+      "id": "ch-3",
+      "title": "Maintain 85% Attendance Streak",
+      "description": "Keep your class attendance above the 85% safety baseline throughout the current academic sprint. Checked via registrar report.",
+      "createdBy": "faculty",
+      "category": "attendance",
+      "stakeRequired": 150,
+      "rewardCreditsOnSuccess": 40,
+      "deadline": "2026-07-30T23:59:59.000Z",
+      "status": "open",
+      "verificationType": "manual"
+    },
+    {
+      "id": "ch-4",
+      "title": "Submit DBMS Project Early",
+      "description": "Finish and submit your Database Systems milestones 48 hours before the main deadline to earn speed credits.",
+      "createdBy": "student",
+      "category": "coding",
+      "stakeRequired": 80,
+      "rewardCreditsOnSuccess": 15,
+      "deadline": "2026-07-13T23:59:59.000Z",
+      "status": "open",
+      "verificationType": "manual"
+    },
+    {
+      "id": "ch-5",
+      "title": "Host Peer Mentoring Session",
+      "description": "Run a 1-hour study group or mentoring session on React Hooks or Tailwind CSS configuration. Upload proof of event.",
+      "createdBy": "student",
+      "category": "custom",
+      "stakeRequired": 30,
+      "rewardCreditsOnSuccess": 5,
+      "deadline": "2026-07-12T23:59:59.000Z",
+      "status": "open",
+      "verificationType": "manual"
+    },
+    {
+      "id": "lc-daily-2026-07-09",
+      "title": "LeetCode Daily Challenge: Path Existence Queries in a Graph I",
+      "description": "Complete today's daily coding problem on LeetCode: \"Path Existence Queries in a Graph I\" (Medium). Slug: path-existence-queries-in-a-graph-i. Verify your progress live using API Sync.",
+      "createdBy": "faculty",
+      "category": "coding",
+      "stakeRequired": 80,
+      "rewardCreditsOnSuccess": 20,
+      "deadline": "2026-07-09T18:29:59.999Z",
+      "status": "open",
+      "verificationType": "api"
+    }
+  ],
+  "dailyChallenges": [
+    {
+      "id": "daily-1783616224421",
+      "date": "2026-07-09",
+      "leetcodeSlug": "path-existence-queries-in-a-graph-i",
+      "title": "Path Existence Queries in a Graph I",
+      "difficulty": "Medium",
+      "rewardCredits": 20,
+      "autoGenerated": true
+    }
+  ],
+  "stakeRecords": [
+    {
+      "id": "stk-1783656357289-384",
+      "studentId": "21A91A0501",
+      "challengeId": "ch-2",
+      "amountStaked": 50,
+      "stakedAt": "2026-07-10T04:05:57.289Z",
+      "status": "locked"
+    },
+    {
+      "id": "stk-1783657447282-719",
+      "studentId": "21A91A0501",
+      "challengeId": "ch-1",
+      "amountStaked": 100,
+      "stakedAt": "2026-07-10T04:24:07.282Z",
+      "status": "returned"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1783657469211-210",
+      "stakeRecordId": "stk-1783657447282-719",
+      "studentId": "21A91A0501",
+      "challengeId": "ch-1",
+      "type": "api",
+      "submittedAt": "2026-07-10T04:24:29.211Z",
+      "status": "approved",
+      "proofData": "{\"problemsCompleted\": 5, \"required\": 5}",
+      "reviewedBy": "system",
+      "reviewedAt": "2026-07-10T04:24:29.211Z"
+    }
+  ],
+  "perks": [
+    {
+      "id": "perk-1",
+      "title": "5% Attendance Boost",
+      "description": "Apply a 5% safety margin boost to your baseline attendance score for the current sprint. Requires baseline attendance of 70% or more.",
+      "category": "attendance",
+      "creditCost": 800,
+      "icon": "TrendingUp",
+      "stock": "unlimited",
+      "isActive": true,
+      "maxRedemptionsPerStudent": 1,
+      "boostValue": 5
+    },
+    {
+      "id": "perk-2",
+      "title": "Free Canteen Meal Voucher",
+      "description": "Get one free standard hot meal or snack item at the college main canteen. Show barcode at checkout.",
+      "category": "food",
+      "creditCost": 300,
+      "icon": "Coffee",
+      "stock": "unlimited",
+      "isActive": true,
+      "maxRedemptionsPerStudent": 5
+    },
+    {
+      "id": "perk-3",
+      "title": "10% Late-Payment Waiver",
+      "description": "Waive late fee penalties for tuition payments submitted within 10 days of the deadline. Apply at billing office.",
+      "category": "fees",
+      "creditCost": 1500,
+      "icon": "FileText",
+      "stock": "unlimited",
+      "isActive": true,
+      "maxRedemptionsPerStudent": 1
+    },
+    {
+      "id": "perk-4",
+      "title": "College Hoodie (Limit: 20)",
+      "description": "Premium quality, cyber-knit collegiate hoodie. Redeem and claim your size at the student union office.",
+      "category": "merch",
+      "creditCost": 2000,
+      "icon": "Shirt",
+      "stock": 20,
+      "isActive": true,
+      "maxRedemptionsPerStudent": 1
+    },
+    {
+      "id": "perk-5",
+      "title": "Priority Parking Pass",
+      "description": "One-week reservation pass for front-row campus lot access. Redeem and claim physical permit tag.",
+      "category": "other",
+      "creditCost": 500,
+      "icon": "Car",
+      "stock": 10,
+      "isActive": true,
+      "maxRedemptionsPerStudent": 2
+    },
+    {
+      "id": "perk-6",
+      "title": "Library Silent Room Pass",
+      "description": "Book a private silent study room in the main library for 4 consecutive hours during finals week.",
+      "category": "other",
+      "creditCost": 250,
+      "icon": "BookOpen",
+      "stock": "unlimited",
+      "isActive": true,
+      "maxRedemptionsPerStudent": 3
+    }
+  ],
+  "redemptions": [
+    {
+      "id": "red-1783616269734-281",
+      "studentId": "21A91A0501",
+      "perkId": "perk-2",
+      "creditsSpent": 300,
+      "redeemedAt": "2026-07-09T16:57:49.734Z",
+      "status": "issued",
+      "redemptionCode": "STKUP-RED-347890",
+      "redeemedVia": "self-service",
+      "staffId": null
+    },
+    {
+      "id": "red-pos-1783657552756",
+      "studentId": "21A91A0501",
+      "perkId": "canteen-coffee",
+      "creditsSpent": 30,
+      "redeemedAt": "2026-07-10T04:25:52.756Z",
+      "status": "used",
+      "redemptionCode": "STKUP-POS-370286",
+      "redeemedVia": "canteen-pos",
+      "staffId": "STAFF01"
+    }
+  ],
+  "systemConfig": {
+    "maxAttendanceBoostPerSemester": 5,
+    "minBaselineAttendanceRequired": 70,
+    "maxStakeAmountPerChallenge": 120,
+    "maxActiveChallengesPerStudent": 3
+  },
+  "attendanceBoostLedger": []
+}
